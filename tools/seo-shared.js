@@ -278,8 +278,8 @@ export function pageShell(opts) {
         <a href="${esc(BASE)}/compare/morrowind-like-action-rpg/">Morrowind-like ARPG</a> ·
         <a href="${esc(BASE)}/tabletop/">Tabletop book</a> ·
         <a href="${esc(BASE)}/character-sheet/">Character sheet</a> ·
-        <a href="${esc(BASE)}/privacy">Privacy</a> ·
-        <a href="${esc(BASE)}/impressum">Impressum</a>
+        <a href="${esc(BASE)}/privacy/">Privacy</a> ·
+        <a href="${esc(BASE)}/impressum/">Impressum</a>
       </p>
     </footer>
   </div>
