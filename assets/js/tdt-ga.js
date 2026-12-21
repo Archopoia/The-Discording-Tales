@@ -56,7 +56,7 @@
     bar.setAttribute('role', 'dialog');
     bar.setAttribute('aria-label', 'Analytics consent');
     bar.innerHTML =
-      '<p>We use Google Analytics to count visits (no ads). <a href="/privacy">Privacy</a></p>' +
+      '<p>We use Google Analytics to count visits (no ads). <a href="/privacy/">Privacy</a></p>' +
       '<div class="tdt-ga-consent__actions">' +
       '<button type="button" data-tdt-ga="accept">Accept</button>' +
       '<button type="button" data-tdt-ga="decline" class="tdt-ga-consent__decline">No thanks</button>' +

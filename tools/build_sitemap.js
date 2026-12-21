@@ -67,8 +67,8 @@ function buildXml() {
 
   const legalPages = [
     { path: '/site/', priority: '0.95', changefreq: 'weekly', langs: ['en', 'fr'], frQuery: true },
-    { path: '/privacy', priority: '0.3', changefreq: 'yearly', langs: ['en', 'fr', 'de'] },
-    { path: '/impressum', priority: '0.3', changefreq: 'yearly', langs: ['en', 'fr', 'de'] },
+    { path: '/privacy/', priority: '0.3', changefreq: 'yearly', langs: ['en', 'fr', 'de'] },
+    { path: '/impressum/', priority: '0.3', changefreq: 'yearly', langs: ['en', 'fr', 'de'] },
   ];
   const legalBlocks = legalPages
     .map((page) => {
