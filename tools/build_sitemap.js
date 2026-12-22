@@ -1,13 +1,11 @@
 /**
  * Writes sitemap.xml at repo root for GitHub Pages, and robots.txt from robots.template.txt.
- * - One canonical URL (hash-only SPA sections are not separate sitemap URLs; Google ignores fragments).
- * - hreflang alternates: en on /, fr on /?lang=fr (matches head bootstrap + language.ts).
- * - Google Image extension for key brand images on that page.
+ * - Landing, full site, crawlable /site/<tab>/ gates, privacy, impressum.
+ * - Hash-only SPA fragments are not separate sitemap URLs.
  *
  * Public URL prefix: tools/site-public-url.js (SITE_PUBLIC_URL env override).
  *
  * Run: node tools/build_sitemap.js
- * Invoked from npm run build / build:pages after HTML+i18n.
  */
 import fs from 'fs';
 import path from 'path';
@@ -28,23 +26,23 @@ const SITE_FR = `${BASE}/site/?lang=fr`;
 const IMAGES = [
   {
     loc: `${BASE}/assets/og-tdt-1200x630.jpg`,
-    title: 'THE DISCORDING TALES - weird ethno-science-fantasy Action RPG',
+    title: 'The Discording Tales - weird ethno-science-fantasy Action RPG',
   },
   {
     loc: `${BASE}/assets/og/tdt-brand-square-600.jpg`,
-    title: 'THE DISCORDING TALES - brand image (square)',
+    title: 'The Discording Tales - brand image (square)',
   },
   {
     loc: `${BASE}/assets/og/og-tdt-600x315.jpg`,
-    title: 'THE DISCORDING TALES - share preview (600x315)',
+    title: 'The Discording Tales - share preview (600x315)',
   },
   {
     loc: `${BASE}/assets/icons/android-chrome-512x512.png`,
-    title: 'THE DISCORDING TALES - site symbol icon',
+    title: 'The Discording Tales - site symbol icon',
   },
   {
     loc: `${BASE}/favicon.ico`,
-    title: 'THE DISCORDING TALES - favicon',
+    title: 'The Discording Tales - favicon',
   },
 ];
 
@@ -65,12 +63,23 @@ function buildXml() {
     </image:image>`,
   ).join('\n');
 
-  const legalPages = [
+  const pages = [
     { path: '/site/', priority: '0.95', changefreq: 'weekly', langs: ['en', 'fr'], frQuery: true },
     { path: '/privacy/', priority: '0.3', changefreq: 'yearly', langs: ['en', 'fr', 'de'] },
     { path: '/impressum/', priority: '0.3', changefreq: 'yearly', langs: ['en', 'fr', 'de'] },
   ];
-  const legalBlocks = legalPages
+
+  const tabManifestPath = path.join(root, 'site', 'tab-routes.manifest.json');
+  if (fs.existsSync(tabManifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(tabManifestPath, 'utf8'));
+    if (Array.isArray(manifest.paths)) {
+      for (const p of manifest.paths) {
+        pages.push({ path: p, priority: '0.8', changefreq: 'weekly', langs: ['en'] });
+      }
+    }
+  }
+
+  const pageBlocks = pages
     .map((page) => {
       const loc = `${BASE}${page.path}`;
       const langs = page.langs || ['en'];
@@ -94,41 +103,6 @@ ${alternates}
     })
     .join('\n');
 
-  /** Indexable SEO pages from build_seo_*.js manifests (not hash SPA fragments). */
-  const seoManifestDirs = ['lore', 'world', 'character-sheet', 'tabletop', 'rules'];
-  const seoPaths = [];
-  for (const dir of seoManifestDirs) {
-    const manifestPath = path.join(root, dir, 'manifest.json');
-    if (!fs.existsSync(manifestPath)) continue;
-    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-    if (Array.isArray(manifest.paths)) seoPaths.push(...manifest.paths);
-  }
-  const hubPriority = new Set([
-    '/lore/',
-    '/world/',
-    '/world/peoples/',
-    '/world/origins/',
-    '/character-sheet/',
-    '/tabletop/',
-    '/rules/',
-    '/rules/attributes/',
-  ]);
-  const loreBlocks = [...new Set(seoPaths)]
-    .map((p) => {
-      const rel = p.endsWith('/') ? p : `${p}/`;
-      const normalized = `${BASE}${rel}`;
-      const isHub = hubPriority.has(rel);
-      return `  <url>
-    <loc>${normalized}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${isHub ? 'weekly' : 'monthly'}</changefreq>
-    <priority>${isHub ? '0.85' : '0.7'}</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="${normalized}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${normalized}"/>
-  </url>`;
-    })
-    .join('\n');
-
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
@@ -142,8 +116,7 @@ ${alternates}
     <xhtml:link rel="alternate" hreflang="x-default" href="${HOME}"/>
 ${imageBlocks}
   </url>
-${legalBlocks}
-${loreBlocks}
+${pageBlocks}
 </urlset>
 `;
 }

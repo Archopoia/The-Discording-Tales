@@ -11,23 +11,23 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/"/>
     <image:image>
       <image:loc>https://www.thediscordingtales.com/assets/og-tdt-1200x630.jpg</image:loc>
-      <image:title>THE DISCORDING TALES - weird ethno-science-fantasy Action RPG</image:title>
+      <image:title>The Discording Tales - weird ethno-science-fantasy Action RPG</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.thediscordingtales.com/assets/og/tdt-brand-square-600.jpg</image:loc>
-      <image:title>THE DISCORDING TALES - brand image (square)</image:title>
+      <image:title>The Discording Tales - brand image (square)</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.thediscordingtales.com/assets/og/og-tdt-600x315.jpg</image:loc>
-      <image:title>THE DISCORDING TALES - share preview (600x315)</image:title>
+      <image:title>The Discording Tales - share preview (600x315)</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.thediscordingtales.com/assets/icons/android-chrome-512x512.png</image:loc>
-      <image:title>THE DISCORDING TALES - site symbol icon</image:title>
+      <image:title>The Discording Tales - site symbol icon</image:title>
     </image:image>
     <image:image>
       <image:loc>https://www.thediscordingtales.com/favicon.ico</image:loc>
-      <image:title>THE DISCORDING TALES - favicon</image:title>
+      <image:title>The Discording Tales - favicon</image:title>
     </image:image>
   </url>
   <url>
@@ -60,347 +60,51 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/impressum/"/>
   </url>
   <url>
-    <loc>https://www.thediscordingtales.com/lore/</loc>
+    <loc>https://www.thediscordingtales.com/site/peoples/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/site/peoples/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/site/peoples/"/>
   </url>
   <url>
-    <loc>https://www.thediscordingtales.com/lore/abondances-hsaewal-samiana/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/abondances-hsaewal-samiana/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/abondances-hsaewal-samiana/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/apparaitre-disparaitre/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/apparaitre-disparaitre/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/apparaitre-disparaitre/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/artefacts-tehkswen-minzhije/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/artefacts-tehkswen-minzhije/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/artefacts-tehkswen-minzhije/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/attirer-repousser/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/attirer-repousser/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/attirer-repousser/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/changer-persister/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/changer-persister/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/changer-persister/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/construit-construit/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/construit-construit/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/construit-construit/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/corps-coeur-ril-cendrees/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/corps-coeur-ril-cendrees/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/corps-coeur-ril-cendrees/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/erreur-sioiz-zimwis/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/erreur-sioiz-zimwis/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/erreur-sioiz-zimwis/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/festivals-wahros-hwethioz/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/festivals-wahros-hwethioz/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/festivals-wahros-hwethioz/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/iohoi-magie/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/iohoi-magie/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/iohoi-magie/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/mots-et-sens/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/mots-et-sens/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/mots-et-sens/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/ordres-riliques/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/ordres-riliques/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/ordres-riliques/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/rildees-astrales/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/rildees-astrales/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/rildees-astrales/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/rilie-fantastique/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/rilie-fantastique/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/rilie-fantastique/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/rils-siwomiz/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/rils-siwomiz/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/rils-siwomiz/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/ruines-aiars/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/ruines-aiars/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/ruines-aiars/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/signes-guident/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/signes-guident/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/signes-guident/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/temple-yekkwui-apsebjum/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/temple-yekkwui-apsebjum/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/temple-yekkwui-apsebjum/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/tomber-elever/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/tomber-elever/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/tomber-elever/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/vie-mort/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/vie-mort/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/vie-mort/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/vivre-ainsi/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/vivre-ainsi/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/vivre-ainsi/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/lore/wom-hism-o/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/lore/wom-hism-o/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/lore/wom-hism-o/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/</loc>
+    <loc>https://www.thediscordingtales.com/site/lore/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/site/lore/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/site/lore/"/>
   </url>
   <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/</loc>
+    <loc>https://www.thediscordingtales.com/site/tabletop/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/site/tabletop/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/site/tabletop/"/>
   </url>
   <url>
-    <loc>https://www.thediscordingtales.com/world/origins/</loc>
+    <loc>https://www.thediscordingtales.com/site/sheet/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/origins/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/origins/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/site/sheet/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/site/sheet/"/>
   </url>
   <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/aristese/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/aristese/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/aristese/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/greyscribes/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/greyscribes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/greyscribes/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/navillis/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/navillis/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/navillis/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/meridians/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/meridians/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/meridians/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/great-ylves/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/great-ylves/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/great-ylves/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/pale-ylves/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/pale-ylves/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/pale-ylves/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/lake-ylves/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/lake-ylves/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/lake-ylves/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/iqqars/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/iqqars/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/iqqars/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/slaadeans/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/slaadeans/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/slaadeans/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/peoples/tchalkchais/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/peoples/tchalkchais/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/peoples/tchalkchais/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/origins/yums/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/origins/yums/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/origins/yums/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/origins/yors/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/origins/yors/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/origins/yors/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/world/origins/beingsts/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/world/origins/beingsts/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/world/origins/beingsts/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/character-sheet/</loc>
+    <loc>https://www.thediscordingtales.com/site/pitch/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/character-sheet/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/character-sheet/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/site/pitch/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/site/pitch/"/>
   </url>
   <url>
-    <loc>https://www.thediscordingtales.com/tabletop/</loc>
+    <loc>https://www.thediscordingtales.com/site/about/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/tabletop/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/tabletop/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/rules/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/rules/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/rules/"/>
-  </url>
-  <url>
-    <loc>https://www.thediscordingtales.com/rules/attributes/</loc>
-    <lastmod>2026-12-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/rules/attributes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/rules/attributes/"/>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.thediscordingtales.com/site/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.thediscordingtales.com/site/about/"/>
   </url>
 </urlset>

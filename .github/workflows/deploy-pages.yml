@@ -58,13 +58,6 @@ jobs:
           cp -r landing publish/
           cp -r site publish/site
           [ -d scene-lab ] && cp -r scene-lab publish/ || true
-          # Indexable SEO pages (built by tools/build_seo_*.js during npm run build)
-          # Keep in sync with tools/build_sitemap.js seoManifestDirs
-          [ -d lore ] && cp -r lore publish/ || true
-          [ -d world ] && cp -r world publish/ || true
-          [ -d character-sheet ] && cp -r character-sheet publish/ || true
-          [ -d tabletop ] && cp -r tabletop publish/ || true
-          [ -d rules ] && cp -r rules publish/ || true
           [ -f LICENSE ] && cp LICENSE publish/ || true
           # Google Search Console HTML-file verification (repo root google*.html)
           find . -maxdepth 1 -name 'google*.html' -exec cp -v {} publish/ \;
