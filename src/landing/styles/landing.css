@@ -1234,8 +1234,8 @@ html.scene-lab-immersive-open body {
   height: 100%;
   max-width: none;
   max-height: none;
-  /* Cover the landscape stage so after rotate(90deg) the deck fills the phone. */
-  object-fit: cover;
+  /* Contain: pitch slides carry edge text - never crop. Letterbox OK. */
+  object-fit: contain;
   object-position: center center;
 }
 .pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__nav {
