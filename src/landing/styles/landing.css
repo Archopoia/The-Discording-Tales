@@ -1192,21 +1192,42 @@ html.scene-lab-immersive-open body {
 }
 
 /*
- * Portrait phone without orientation.lock (e.g. iPhone Safari):
- * rotate the landscape deck into the portrait viewport.
+ * Portrait phone without orientation.lock (e.g. iPhone Safari / Android FS):
+ * rotate an INNER stage, never the fullscreen element itself.
+ * UA fullscreen styles force `transform: none !important` on :fullscreen,
+ * which killed rotate when it lived on #landing-pitch.
  */
 .pitch-slider.is-immersive.pitch-slider--css-landscape {
+  /* Shell stays the portrait fullscreen plane (no transform). */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: none;
+}
+.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__viewport {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   width: 100vh;
   height: 100vw;
   width: 100dvh;
   height: 100dvw;
-  inset: auto;
-  top: 50%;
-  left: 50%;
+  max-width: none;
+  max-height: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transform: translate(-50%, -50%) rotate(90deg);
   transform-origin: center center;
 }
-.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__viewport {
+.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__track {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__slide {
   width: 100%;
   height: 100%;
   display: flex;
@@ -1214,13 +1235,17 @@ html.scene-lab-immersive-open body {
   justify-content: center;
 }
 .pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__slide img {
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
   max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
-.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__fs {
-  /* Counter-rotate chrome so Close stays readable / tappable in portrait. */
-  top: max(0.55rem, env(safe-area-inset-top, 0px));
-  right: max(0.55rem, env(safe-area-inset-right, 0px));
+/* Close / hint live on the unrotated shell (appended to #landing-pitch). */
+.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__fs,
+.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__rotate-hint {
+  position: fixed;
+  transform: none;
 }
 html.pitch-fs-open,
 html.pitch-fs-open body {

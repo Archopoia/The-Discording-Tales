@@ -194,13 +194,18 @@ export function initPitchSlider() {
   let orientationLocked = false;
   let browserFsActive = false;
 
+  // Close + rotate hint stay on the unrotated shell so CSS landscape can
+  // rotate only .pitch-slider__viewport (UA :fullscreen forces transform:none
+  // on the fullscreen element itself).
   let toggle = root.querySelector<HTMLButtonElement>('.pitch-slider__fs');
   if (!toggle) {
     toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'pitch-slider__fs';
     paintFsToggle(toggle, false);
-    root.querySelector('.pitch-slider__viewport')?.appendChild(toggle);
+    root.appendChild(toggle);
+  } else if (toggle.parentElement !== root) {
+    root.appendChild(toggle);
   }
 
   let hint = root.querySelector<HTMLElement>('.pitch-slider__rotate-hint');
@@ -212,7 +217,9 @@ export function initPitchSlider() {
     hint.dataset.en = 'Rotate your phone for the full pitch';
     hint.dataset.fr = 'Tournez le téléphone pour tout le pitch';
     hint.textContent = hint.dataset.en;
-    root.querySelector('.pitch-slider__viewport')?.appendChild(hint);
+    root.appendChild(hint);
+  } else if (hint.parentElement !== root) {
+    root.appendChild(hint);
   }
 
   const show = (nextIndex: number) => {
