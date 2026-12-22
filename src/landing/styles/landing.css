@@ -367,14 +367,21 @@ body.cinema main.sheet {
   margin-bottom: .25rem;
 }
 
-/* Demo blurb under the pitch deck (investor-scope copy) */
+/* Demo / funding copy around the pitch deck */
 .pitch-demo {
-  margin: 1.35rem auto 0;
+  margin: 0 auto;
   max-width: 42rem;
   text-align: left;
 }
+.pitch-demo--scope {
+  margin-top: .55rem;
+  margin-bottom: 1.15rem;
+}
+.pitch-demo--funding {
+  margin-top: 1.35rem;
+}
 .pitch-demo h3 {
-  margin: 1.15rem 0 .55rem;
+  margin: 0 0 .55rem;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(1.35rem, 2.4vw, 1.85rem);
@@ -382,9 +389,6 @@ body.cinema main.sheet {
   letter-spacing: .03em;
   line-height: 1.15;
   text-align: center;
-}
-.pitch-demo h3:first-child {
-  margin-top: 0;
 }
 .pitch-demo p {
   margin: 0 0 .85rem;
