@@ -2,7 +2,17 @@
 /**
  * Showcase video and pitch slider.
  * The peoples/origins column lives in archive/landing-slideshow/ and is not loaded.
+ *
+ * Pitch: click/tap the deck to open full screen. On phones, request landscape
+ * (Fullscreen API + orientation.lock when available; CSS rotate fallback otherwise).
+ * Browser Back closes the deck and returns to #hero via pushState/popstate.
  */
+
+const PITCH_FS_STATE = 'tdtPitchFs';
+
+const ICON_EXPAND =
+  '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9V3h6v2H5v4H3zm12-6h6v6h-2V5h-4V3zM3 15h2v4h4v2H3v-6zm16 0h2v6h-6v-2h4v-4z"/></svg>';
+const ICON_CLOSE = '<span aria-hidden="true">×</span>';
 
 function silenceShowcase(video: HTMLVideoElement) {
   if (!video.muted) video.muted = true;
@@ -48,6 +58,99 @@ export function initShowcaseVideo() {
   io.observe(video);
 }
 
+function isPhoneLike(): boolean {
+  if (typeof window === 'undefined') return false;
+  const coarse = window.matchMedia('(pointer: coarse)').matches;
+  const narrow = window.matchMedia('(max-width: 900px)').matches;
+  return coarse && narrow;
+}
+
+function isPortrait(): boolean {
+  return window.matchMedia('(orientation: portrait)').matches;
+}
+
+async function tryFullscreenAndLandscape(el: HTMLElement): Promise<boolean> {
+  let locked = false;
+  const req =
+    el.requestFullscreen?.bind(el) ||
+    (el as HTMLElement & { webkitRequestFullscreen?: () => Promise<void> }).webkitRequestFullscreen?.bind(el);
+  if (req) {
+    try {
+      await req();
+    } catch {
+      /* CSS immersive still covers the viewport */
+    }
+  }
+  const orient = screen.orientation as ScreenOrientation & {
+    lock?: (mode: string) => Promise<void>;
+  };
+  if (orient?.lock) {
+    try {
+      await orient.lock('landscape');
+      locked = true;
+    } catch {
+      /* iOS Safari denies; CSS rotate fallback covers this */
+    }
+  }
+  return locked;
+}
+
+function exitBrowserFullscreen(): void {
+  const doc = document as Document & {
+    webkitExitFullscreen?: () => void;
+    webkitFullscreenElement?: Element;
+  };
+  if (document.fullscreenElement || doc.webkitFullscreenElement) {
+    try {
+      if (document.exitFullscreen) document.exitFullscreen();
+      else doc.webkitExitFullscreen?.();
+    } catch {
+      /* ignore */
+    }
+  }
+  try {
+    screen.orientation?.unlock?.();
+  } catch {
+    /* ignore */
+  }
+}
+
+function paintFsToggle(btn: HTMLButtonElement, immersive: boolean): void {
+  if (immersive) {
+    btn.classList.add('is-close');
+    btn.setAttribute('aria-label', 'Close full screen');
+    btn.setAttribute('title', 'Close full screen');
+    btn.innerHTML = ICON_CLOSE;
+  } else {
+    btn.classList.remove('is-close');
+    btn.setAttribute('aria-label', 'Full screen');
+    btn.setAttribute('title', 'Full screen');
+    btn.innerHTML = ICON_EXPAND;
+  }
+}
+
+function syncHintLang(hint: HTMLElement): void {
+  const fr =
+    document.documentElement.lang?.toLowerCase().startsWith('fr') ||
+    /[?&]lang=fr\b/i.test(location.search) ||
+    document.body?.classList.contains('lang-fr');
+  hint.textContent = fr ? hint.dataset.fr || hint.textContent : hint.dataset.en || hint.textContent;
+}
+
+function scrollToHero(): void {
+  const hero = document.getElementById('hero');
+  if (hero) {
+    hero.scrollIntoView({ behavior: 'auto', block: 'start' });
+    return;
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+}
+
+function historyHasPitchFs(): boolean {
+  const st = history.state as { [PITCH_FS_STATE]?: boolean } | null;
+  return !!(st && st[PITCH_FS_STATE]);
+}
+
 export function initPitchSlider() {
   const root = document.getElementById('landing-pitch');
   if (!root) return;
@@ -57,6 +160,33 @@ export function initPitchSlider() {
   if (!slides.length || !prev || !next) return;
 
   let index = 0;
+  let immersive = false;
+  let historyPushed = false;
+  let suppressingPop = false;
+  let orientationLocked = false;
+  let browserFsActive = false;
+
+  let toggle = root.querySelector<HTMLButtonElement>('.pitch-slider__fs');
+  if (!toggle) {
+    toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'pitch-slider__fs';
+    paintFsToggle(toggle, false);
+    root.querySelector('.pitch-slider__viewport')?.appendChild(toggle);
+  }
+
+  let hint = root.querySelector<HTMLElement>('.pitch-slider__rotate-hint');
+  if (!hint) {
+    hint = document.createElement('p');
+    hint.className = 'pitch-slider__rotate-hint';
+    hint.hidden = true;
+    hint.setAttribute('aria-live', 'polite');
+    hint.dataset.en = 'Rotate your phone for the full pitch';
+    hint.dataset.fr = 'Tournez le téléphone pour tout le pitch';
+    hint.textContent = hint.dataset.en;
+    root.querySelector('.pitch-slider__viewport')?.appendChild(hint);
+  }
+
   const show = (nextIndex: number) => {
     index = Math.max(0, Math.min(slides.length - 1, nextIndex));
     slides.forEach((slide, i) => {
@@ -67,7 +197,186 @@ export function initPitchSlider() {
     prev.disabled = index === 0;
     next.disabled = index === slides.length - 1;
   };
-  prev.addEventListener('click', () => show(index - 1));
-  next.addEventListener('click', () => show(index + 1));
+
+  const applyCssLandscapeFallback = () => {
+    const need =
+      immersive && isPhoneLike() && isPortrait() && !orientationLocked;
+    root.classList.toggle('pitch-slider--css-landscape', need);
+    document.documentElement.classList.toggle('pitch-fs-css-rotate', need);
+    if (need) {
+      syncHintLang(hint);
+      // Hint only when we could not rotate content either? We rotate via CSS,
+      // so keep hint brief then hide - useful if transform feels odd.
+      hint.hidden = true;
+    } else if (immersive && isPhoneLike() && isPortrait()) {
+      syncHintLang(hint);
+      hint.hidden = false;
+    } else {
+      hint.hidden = true;
+    }
+  };
+
+  const enter = () => {
+    if (immersive) return;
+    immersive = true;
+    root.classList.add('is-immersive');
+    document.documentElement.classList.add('pitch-fs-open');
+    paintFsToggle(toggle, true);
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-label', 'Pitch deck full screen');
+
+    if (!historyHasPitchFs()) {
+      try {
+        history.pushState({ [PITCH_FS_STATE]: true }, '', location.href);
+        historyPushed = true;
+      } catch {
+        historyPushed = false;
+      }
+    } else {
+      historyPushed = true;
+    }
+
+    const phone = isPhoneLike();
+    if (phone) {
+      syncHintLang(hint);
+      hint.hidden = false;
+    } else {
+      hint.hidden = true;
+    }
+
+    void tryFullscreenAndLandscape(root).then((locked) => {
+      if (!immersive) return;
+      orientationLocked = locked;
+      const doc = document as Document & { webkitFullscreenElement?: Element };
+      browserFsActive = !!(document.fullscreenElement || doc.webkitFullscreenElement);
+      applyCssLandscapeFallback();
+      if (window.matchMedia('(orientation: landscape)').matches || root.classList.contains('pitch-slider--css-landscape')) {
+        hint.hidden = true;
+      }
+      if (phone) {
+        window.setTimeout(() => {
+          if (!immersive) return;
+          if (
+            window.matchMedia('(orientation: landscape)').matches ||
+            root.classList.contains('pitch-slider--css-landscape')
+          ) {
+            hint.hidden = true;
+          }
+        }, 4500);
+      }
+    });
+
+    toggle.focus({ preventScroll: true });
+  };
+
+  const exit = (opts: { fromPopstate?: boolean; skipHistory?: boolean } = {}) => {
+    if (!immersive) return;
+    immersive = false;
+    orientationLocked = false;
+    browserFsActive = false;
+    root.classList.remove('is-immersive', 'pitch-slider--css-landscape');
+    document.documentElement.classList.remove('pitch-fs-open', 'pitch-fs-css-rotate');
+    paintFsToggle(toggle, false);
+    hint.hidden = true;
+    root.removeAttribute('aria-modal');
+    root.removeAttribute('role');
+    root.removeAttribute('aria-label');
+    exitBrowserFullscreen();
+    scrollToHero();
+
+    if (!opts.fromPopstate && !opts.skipHistory && historyPushed && historyHasPitchFs()) {
+      suppressingPop = true;
+      historyPushed = false;
+      try {
+        history.back();
+      } catch {
+        suppressingPop = false;
+      }
+      // popstate may be sync or async; clear suppress on next tick if still set
+      window.setTimeout(() => {
+        suppressingPop = false;
+      }, 0);
+    } else {
+      historyPushed = false;
+    }
+  };
+
+  prev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    show(index - 1);
+  });
+  next.addEventListener('click', (e) => {
+    e.stopPropagation();
+    show(index + 1);
+  });
+
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (immersive) exit();
+    else enter();
+  });
+
+  // Click/tap the deck (slides) → full screen. Nav + FS toggle stopPropagation.
+  root.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement | null;
+    if (!t) return;
+    if (t.closest('.pitch-slider__nav, .pitch-slider__fs')) return;
+    if (!immersive) enter();
+  });
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      show(index - 1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      show(index + 1);
+    } else if (e.key === 'Escape' && immersive) {
+      e.preventDefault();
+      exit();
+    } else if ((e.key === 'Enter' || e.key === ' ') && !immersive) {
+      e.preventDefault();
+      enter();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && immersive) {
+      e.preventDefault();
+      exit();
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    if (suppressingPop) {
+      suppressingPop = false;
+      return;
+    }
+    if (immersive) {
+      exit({ fromPopstate: true });
+    }
+  });
+
+  const onFsChange = () => {
+    const doc = document as Document & { webkitFullscreenElement?: Element };
+    const fsEl = document.fullscreenElement || doc.webkitFullscreenElement;
+    if (immersive && browserFsActive && !fsEl) {
+      // User dismissed browser fullscreen (Escape / gesture) - close pitch UI too.
+      exit();
+    }
+  };
+  document.addEventListener('fullscreenchange', onFsChange);
+  document.addEventListener('webkitfullscreenchange', onFsChange);
+
+  const onOrient = () => {
+    if (!immersive) return;
+    applyCssLandscapeFallback();
+    if (window.matchMedia('(orientation: landscape)').matches) hint.hidden = true;
+  };
+  window.addEventListener('orientationchange', onOrient);
+  window.matchMedia('(orientation: portrait)').addEventListener?.('change', onOrient);
+
   show(0);
 }

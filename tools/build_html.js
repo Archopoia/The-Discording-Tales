@@ -137,7 +137,7 @@ function landingSpaBounceScript() {
   }
   var h = (location.hash || '').replace(/^#/, '').split('?')[0].split('&')[0];
   if (!h) return;
-  var keep = { top:1, hero:1, scene:1, world:1, team:1, pitch:1, 'world-title':1, 'dungeon-title':1, 'team-title':1, 'pitch-title':1, 'hero-title':1 };
+  var keep = { top:1, hero:1, scene:1, world:1, team:1, pitch:1, 'world-title':1, 'dungeon-title':1, 'team-title':1, 'pitch-title':1, 'hero-title':1, 'demo-title':1, 'demo-funding-title':1 };
   if (keep[h]) return;
   location.replace('site/' + location.hash + q);
 })();

@@ -366,6 +366,43 @@ body.cinema main.sheet {
   margin-top: 1.35rem;
   margin-bottom: .25rem;
 }
+
+/* Demo blurb under the pitch deck (investor-scope copy) */
+.pitch-demo {
+  margin: 1.35rem auto 0;
+  max-width: 42rem;
+  text-align: left;
+}
+.pitch-demo h3 {
+  margin: 1.15rem 0 .55rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  color: var(--ink);
+  letter-spacing: .03em;
+  line-height: 1.15;
+  text-align: center;
+}
+.pitch-demo h3:first-child {
+  margin-top: 0;
+}
+.pitch-demo p {
+  margin: 0 0 .85rem;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: clamp(1.02rem, 1.55vw, 1.12rem);
+  line-height: 1.45;
+}
+.pitch-demo p:last-child {
+  margin-bottom: 0;
+}
+.pitch-demo__cycle {
+  margin-top: 1rem !important;
+  color: var(--gold) !important;
+  font-size: clamp(0.98rem, 1.45vw, 1.08rem) !important;
+  line-height: 1.5 !important;
+  text-wrap: pretty;
+}
 .hero-tab {
   display: inline-flex;
   align-items: center;
@@ -1026,7 +1063,10 @@ html.scene-lab-immersive-open body {
   object-position: center center;
   pointer-events: none;
 }
-.pitch-slider { margin: 0 auto; }
+.pitch-slider {
+  margin: 0 auto;
+  cursor: pointer;
+}
 .pitch-slider__viewport { position: relative; }
 .pitch-slider__track {
   /* Soft 4-edge dissolve into the landing field */
@@ -1067,6 +1107,125 @@ html.scene-lab-immersive-open body {
 .pitch-slider__nav:disabled { opacity: .35; cursor: default; }
 .pitch-slider__nav--prev { left: .4rem; }
 .pitch-slider__nav--next { right: .4rem; }
+.pitch-slider__fs {
+  position: absolute;
+  top: max(0.55rem, env(safe-area-inset-top, 0px));
+  right: max(0.55rem, env(safe-area-inset-right, 0px));
+  z-index: 3;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(212, 197, 168, 0.45);
+  border-radius: 999px;
+  background: rgba(18, 8, 8, 0.72);
+  color: #f3e6d8;
+  font-size: 1.65rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+  -webkit-tap-highlight-color: transparent;
+}
+.pitch-slider__fs svg { display: block; }
+.pitch-slider__fs:hover,
+.pitch-slider__fs:focus-visible {
+  background: rgba(90, 31, 31, 0.9);
+  border-color: rgba(212, 197, 168, 0.85);
+  outline: none;
+}
+.pitch-slider__rotate-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.1rem, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  padding: 0.55rem 0.95rem;
+  max-width: min(22rem, 92vw);
+  text-align: center;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  color: #f3e6d8;
+  background: rgba(18, 8, 8, 0.78);
+  border: 1px solid rgba(212, 197, 168, 0.4);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+/* Full-screen pitch deck (click slide or expand control) */
+.pitch-slider.is-immersive {
+  cursor: default;
+  position: fixed;
+  inset: 0;
+  z-index: 13000;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: #050303;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pitch-slider.is-immersive .pitch-slider__viewport {
+  width: min(100vw, calc(100vh * 16 / 9));
+  max-width: 100%;
+  max-height: 100%;
+}
+.pitch-slider.is-immersive .pitch-slider__track {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.pitch-slider.is-immersive .pitch-slider__slide img {
+  width: 100%;
+  height: auto;
+  max-height: 100vh;
+  max-height: 100dvh;
+  object-fit: contain;
+}
+.pitch-slider.is-immersive .pitch-slider__fs {
+  position: fixed;
+}
+.pitch-slider.is-immersive .pitch-slider__rotate-hint {
+  position: fixed;
+}
+
+/*
+ * Portrait phone without orientation.lock (e.g. iPhone Safari):
+ * rotate the landscape deck into the portrait viewport.
+ */
+.pitch-slider.is-immersive.pitch-slider--css-landscape {
+  width: 100vh;
+  height: 100vw;
+  width: 100dvh;
+  height: 100dvw;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+  transform-origin: center center;
+}
+.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__viewport {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__slide img {
+  max-height: 100%;
+  max-width: 100%;
+}
+.pitch-slider.is-immersive.pitch-slider--css-landscape .pitch-slider__fs {
+  /* Counter-rotate chrome so Close stays readable / tappable in portrait. */
+  top: max(0.55rem, env(safe-area-inset-top, 0px));
+  right: max(0.55rem, env(safe-area-inset-right, 0px));
+}
+html.pitch-fs-open,
+html.pitch-fs-open body {
+  overflow: hidden !important;
+}
 .close-links {
   display: flex;
   gap: .7rem;
