@@ -62,8 +62,6 @@ jobs:
           # Keep in sync with tools/build_sitemap.js seoManifestDirs
           [ -d lore ] && cp -r lore publish/ || true
           [ -d world ] && cp -r world publish/ || true
-          [ -d guide ] && cp -r guide publish/ || true
-          [ -d compare ] && cp -r compare publish/ || true
           [ -d character-sheet ] && cp -r character-sheet publish/ || true
           [ -d tabletop ] && cp -r tabletop publish/ || true
           [ -d rules ] && cp -r rules publish/ || true
