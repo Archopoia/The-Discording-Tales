@@ -62,7 +62,10 @@ function isPhoneLike(): boolean {
   if (typeof window === 'undefined') return false;
   const coarse = window.matchMedia('(pointer: coarse)').matches;
   const narrow = window.matchMedia('(max-width: 900px)').matches;
-  return coarse && narrow;
+  const touch = (navigator.maxTouchPoints || 0) > 0;
+  // Touch + narrow covers iPhone Safari (and Playwright mobile), where
+  // (pointer: coarse) is not always reported.
+  return narrow && (coarse || touch);
 }
 
 function isPortrait(): boolean {
@@ -138,12 +141,22 @@ function syncHintLang(hint: HTMLElement): void {
 }
 
 function scrollToHero(): void {
-  const hero = document.getElementById('hero');
-  if (hero) {
-    hero.scrollIntoView({ behavior: 'auto', block: 'start' });
-    return;
+  try {
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  } catch {
+    /* ignore */
   }
-  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  const hero = document.getElementById('hero');
+  const go = () => {
+    if (hero) hero.scrollIntoView({ behavior: 'auto', block: 'start' });
+    else window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  };
+  go();
+  // history.back() / popstate often restores the prior scroll position after us.
+  requestAnimationFrame(go);
+  window.setTimeout(go, 0);
+  window.setTimeout(go, 50);
+  window.setTimeout(go, 120);
 }
 
 function historyHasPitchFs(): boolean {
@@ -289,14 +302,16 @@ export function initPitchSlider() {
       suppressingPop = true;
       historyPushed = false;
       try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
         history.back();
       } catch {
         suppressingPop = false;
       }
-      // popstate may be sync or async; clear suppress on next tick if still set
+      // Re-assert hero after the browser's scroll restoration from history.back().
+      scrollToHero();
       window.setTimeout(() => {
         suppressingPop = false;
-      }, 0);
+      }, 150);
     } else {
       historyPushed = false;
     }
