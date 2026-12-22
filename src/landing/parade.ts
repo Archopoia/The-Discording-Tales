@@ -146,8 +146,22 @@ function scrollToHero(): void {
   } catch {
     /* ignore */
   }
-  const hero = document.getElementById('hero');
   const go = () => {
+    const w = window as Window & {
+      __TDT_LENIS__?: { scrollTo: (t: number | string | HTMLElement, o?: { immediate?: boolean }) => void; stop?: () => void; start?: () => void };
+    };
+    const lenis = w.__TDT_LENIS__;
+    const hero = document.getElementById('hero');
+    if (lenis?.scrollTo) {
+      try {
+        // Native scrollIntoView fights Lenis; drive Lenis directly.
+        if (hero) lenis.scrollTo(hero, { immediate: true });
+        else lenis.scrollTo(0, { immediate: true });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+      return;
+    }
     if (hero) hero.scrollIntoView({ behavior: 'auto', block: 'start' });
     else window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
   };
@@ -157,6 +171,7 @@ function scrollToHero(): void {
   window.setTimeout(go, 0);
   window.setTimeout(go, 50);
   window.setTimeout(go, 120);
+  window.setTimeout(go, 250);
 }
 
 function historyHasPitchFs(): boolean {
@@ -212,16 +227,14 @@ export function initPitchSlider() {
   };
 
   const applyCssLandscapeFallback = () => {
-    const need =
-      immersive && isPhoneLike() && isPortrait() && !orientationLocked;
+    // If the device is still portrait after lock attempt, rotate in CSS.
+    // (Chromium often "succeeds" at orientation.lock without leaving portrait.)
+    const need = immersive && isPhoneLike() && isPortrait();
     root.classList.toggle('pitch-slider--css-landscape', need);
     document.documentElement.classList.toggle('pitch-fs-css-rotate', need);
-    if (need) {
-      syncHintLang(hint);
-      // Hint only when we could not rotate content either? We rotate via CSS,
-      // so keep hint brief then hide - useful if transform feels odd.
+    if (need || (immersive && isPhoneLike() && window.matchMedia('(orientation: landscape)').matches)) {
       hint.hidden = true;
-    } else if (immersive && isPhoneLike() && isPortrait()) {
+    } else if (immersive && isPhoneLike()) {
       syncHintLang(hint);
       hint.hidden = false;
     } else {

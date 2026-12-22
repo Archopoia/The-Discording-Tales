@@ -46,6 +46,7 @@ function boot() {
   log('boot start');
   const t0 = performance.now();
   const conductor = createConductor();
+  (window as Window & { __TDT_LENIS__?: unknown }).__TDT_LENIS__ = conductor.lenis;
   log('conductor', Math.round(performance.now() - t0) + 'ms');
 
   safe('chapters', () => bootChapters(conductor, ledger as any));
